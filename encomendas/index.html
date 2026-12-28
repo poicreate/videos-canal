@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomendas | Poi Creative Studio</title>
+<meta name="description" content="Página de homenagem, convite, currículo, etiqueta escolar, cardápio digital e mais, feitos por encomenda a partir de R$ 12.">
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:I;src:url(f/i.woff2);font-weight:400 700;font-display:swap}
+:root{--t:#111;--s:#5b5b5b;--l:#dedede}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--t);font:400 18px/1.5 I,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(42px,5.2vw,74px)}
+h2{font-size:clamp(34px,3.8vw,54px)}
+.w{max-width:1240px;margin:auto;padding:0 32px}
+nav{display:flex;gap:28px;align-items:center;padding:22px 0}
+nav b{font-weight:600;margin-right:auto;letter-spacing:-.02em}
+nav a{text-decoration:none;padding:8px 0}
+nav a:hover{text-decoration:underline}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:1px solid var(--t);background:var(--t);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}
+.b:hover{background:#333}
+.b.v{background:none;color:var(--t)}.b.v:hover{background:#f1f1f1}
+:focus-visible{outline:3px solid #2b5cff;outline-offset:3px}
+/* topo */
+.topo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(720px,calc(100vh - 80px))}
+.esq{padding:44px 48px 48px max(32px,calc((100vw - 1240px)/2 + 32px));display:flex;flex-direction:column}
+.esq>p{color:var(--s);font-size:20px;margin:18px 0 26px;max-width:32ch}
+.op{border-top:1px solid var(--l);margin-bottom:30px}
+.op button{display:flex;width:100%;justify-content:space-between;gap:16px;align-items:center;min-height:50px;background:none;border:0;border-bottom:1px solid var(--l);padding:0;text-align:left;cursor:pointer;color:var(--s)}
+.op button span:last-child{font-variant-numeric:tabular-nums}
+.op button:hover{color:var(--t)}
+.op button[aria-pressed=true]{color:var(--t);font-weight:600;box-shadow:0 1px 0 var(--t)}
+.ac{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+/* palco */
+.p{position:relative;overflow:hidden;display:grid;place-items:center;transition:background-color .45s}
+.p img{display:block;width:100%}
+.cel{width:var(--c,250px);border-radius:calc(var(--c,250px)*.15);padding:calc(var(--c,250px)*.03);background:#0b0b0c;box-shadow:0 30px 60px #0005,0 6px 14px #0003;transform:rotate(var(--r,0deg))}
+.cel div{border-radius:calc(var(--c,250px)*.122);overflow:hidden;aspect-ratio:390/800}
+.fol{width:var(--f,320px);box-shadow:0 26px 50px #0004,0 4px 10px #0002;transform:rotate(var(--r,0deg));background:#fff}
+.duo{display:flex;align-items:center}
+.duo>*+*{margin-left:-34px;margin-top:70px}
+#palco{--c:272px;--f:400px}
+#palco.entra .peca{animation:e .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes e{from{transform:translateY(26px);opacity:0}}
+/* catálogo */
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;padding:112px 0 44px}
+.cab p{color:var(--s);max-width:44ch}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 24px}
+.k{grid-column:span 6}.k.m{grid-column:span 4}
+.k .p{height:440px;width:100%;border:0;padding:0;cursor:pointer;--c:190px;--f:250px}
+.k.m .p{height:380px;--c:166px;--f:216px}
+.k .peca{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.k .p:hover .peca{transform:translateY(-8px)}
+.lin{display:flex;justify-content:space-between;gap:16px;margin:18px 0 4px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.lin span:last-child{white-space:nowrap}
+.k>p{color:var(--s);max-width:46ch}
+.lk{display:flex;gap:22px;margin-top:10px}
+.lk>*{background:none;border:0;padding:10px 0;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* escuro */
+.esc{background:#111;color:#fff;margin-top:112px;padding:96px 0}
+.esc h2{margin-bottom:44px}
+.esc ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.esc li{border-top:1px solid #fff;padding-top:18px}
+.esc h3{font-size:22px;font-weight:500;margin-bottom:6px}
+.esc p{color:#b5b5b5}
+.esc .obs{margin-top:44px;max-width:62ch}
+/* pedido */
+.ped{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:104px;padding-bottom:104px}
+.ped label{display:block;color:var(--s);margin-bottom:6px}
+.ped>div>p{color:var(--s);margin:18px 0;max-width:38ch}
+select,textarea{width:100%;font:inherit;color:inherit;border:0;border-bottom:1px solid var(--t);border-radius:0;background:none;padding:12px 0;margin-bottom:24px}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+#ok{min-height:28px;margin-top:14px;font-weight:500}
+footer{border-top:1px solid var(--l)}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:40px}
+@media(max-width:900px){
+.w{padding:0 20px}nav{gap:18px}nav a.x{display:none}
+.topo{display:flex;flex-direction:column;min-height:0}.esq{padding:26px 20px 32px}.esq>p{margin:14px 0 20px}
+#palco{height:410px;order:-1;--c:166px;--f:236px}
+.cab{grid-template-columns:1fr;gap:14px;padding:72px 0 30px}
+.k,.k.m{grid-column:span 12}.k .p,.k.m .p{height:390px;--c:172px;--f:226px}.g{gap:44px 0}
+.esc{margin-top:76px;padding:68px 0}.esc ol{grid-template-columns:1fr}
+.ped{grid-template-columns:1fr;gap:28px;padding-top:68px;padding-bottom:68px}.ped .b{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="w"><nav><b>Poi Creative Studio</b><a class="x" href="#lista">Encomendas</a><a class="x" href="#como">Como funciona</a><a href="#pedir">Pedir</a></nav></div>
+<header class="topo"><div class="esq"><h1>Feito com o seu nome dentro</h1><p>Escolha uma encomenda e veja como ela fica pronta.</p><div class="op" id="op" role="group" aria-label="Encomendas"></div><div class="ac"><button class="b" id="tp">Pedir</button><a class="b v" id="tv" target="_blank" rel="noopener">Abrir o exemplo</a></div></div><div class="p" id="palco" aria-live="polite"></div></header>
+<main><section class="w" id="lista"><div class="cab"><h2>Oito encomendas, preço fechado</h2><p>Os nomes e negócios das imagens são inventados. Toque em uma imagem para abrir o exemplo de verdade.</p></div><div class="g" id="g"></div></section>
+<section class="esc" id="como"><div class="w"><h2>Como funciona</h2><ol><li><h3>Você pede</h3><p>Manda a mensagem no direct ou por e-mail. A gente combina o prazo ali mesmo.</p></li><li><h3>Eu mostro a prévia</h3><p>Você confere nomes, datas e textos. Uma rodada de ajustes já está no preço.</p></li><li><h3>Você recebe</h3><p>O pagamento é por Pix e o arquivo ou o link chega no seu celular.</p></li></ol><p class="obs">As encomendas são digitais, então a impressão fica por sua conta. Se você tem menos de 18 anos, peça para o seu responsável fechar comigo.</p></div></section>
+<section class="w ped" id="pedir"><div><h2>Peça a sua</h2><p>Escolha, complete a mensagem e mande no direct do Instagram ou por e-mail.</p><a href="mailto:potatouwu234@gmail.com">potatouwu234@gmail.com</a></div>
+<div><label for="s">O que você quer</label><select id="s"></select><label for="m">Sua mensagem</label><textarea id="m"></textarea><div class="ac"><button class="b" id="ig">Copiar e abrir o Instagram</button><a class="b v" id="em">Mandar por e-mail</a></div><p id="ok" role="status"></p></div></section></main>
+<footer><div class="w"><span>Poi Creative Studio, Casa Branca (SP)</span><a href="https://www.instagram.com/poicreativestudio/">@poicreativestudio</a></div></footer>
+<script>
+const cel=(i,r=0)=>`<div class="cel" style="--r:${r}deg"><div><img src="i/${i}.webp" alt=""></div></div>`,fol=(i,r=0)=>`<div class="fol" style="--r:${r}deg"><img src="i/${i}.webp" alt=""></div>`;
+const P=[
+["Página de homenagem","25","Até 8 fotos num varal de luzinhas, a história de vocês, uma carta e o contador de tempo juntos.","homenagem.html","#e9826b",`<div class="duo">${cel("homenagem",-4)}${cel("homenagem2",4)}</div>`,"É para: \nData especial: "],
+["Convite de aniversário","25","Abre como um envelope, com contagem regressiva, mapa e botão para confirmar presença no WhatsApp.","convite.html","#1f2f6b",`<div class="duo">${cel("convite0",-4)}${cel("convite",4)}</div>`,"Nome e idade: \nData da festa: "],
+["Etiquetas escolares","12","72 etiquetas com nome, turma e matéria, em PDF para imprimir em adesivo A4.","etiquetas.pdf","#f3c9b4",fol("etiquetas",-5),"Desenho (foguete, gato, dino, flor, bola): \nCores: "],
+["Currículo em PDF","20","Você manda os dados ou uma foto do antigo e escolhe entre 3 modelos.","curriculo.pdf","#a9bfd0",fol("curriculo",4),"Vaga que procuro: "],
+["Quiz “Quanto você me conhece?”","12","Até 10 perguntas suas, nota em caneta vermelha e um recado no final.","quiz.html","#f2b632",cel("quiz",4),"É para (festa, casal, amigos): "],
+["Cardápio digital","50","O cliente monta o pedido no celular e ele chega escrito no WhatsApp da loja, já com o total. Até 30 itens.","cardapio.html","#2f7d5b",cel("cardapio",-4),"Nome da loja: \nO que vende: "],
+["Plaquinha com QR code","15","Arte com até 3 códigos: WhatsApp, Instagram, cardápio ou wi-fi. Vai em PDF e PNG.","plaquinha.png","#c9b08a",fol("plaquinha",-3),"Nome da loja: \nO que os códigos abrem: "],
+["30 roteiros de vídeo curto","15","O que filmar, o que falar e a legenda, para lanchonete, salão, roupa, oficina e serviços.","roteiros.pdf","#7a3416",fol("roteiros",4),"Meu negócio é: "]];
+const X=[["Planner escolar 2027 com nome na capa","14,90"],["Planilha de caixa para lojinha","15"],["Ícone e thumbnail para jogo pequeno","15"],["Kit de telas para live no OBS","15"],["Site simples para o meu negócio",""]];
+const $=i=>document.getElementById(i),real=v=>v?"R$ "+v:"prévia grátis",T=[...P.map(p=>[p[0],p[1],p[6]]),...X.map(x=>[x[0],x[1],""])];
+P.forEach((p,i)=>{
+ if(i<6){const o=document.createElement("button");o.innerHTML=`<span>${p[0]}</span><span>${real(p[1])}</span>`;o.onclick=()=>mostra(i);$("op").append(o)}
+ const k=document.createElement("article");k.className="k"+([2,3,4].includes(i)?" m":i>5||i==5?" m":"");
+ k.innerHTML=`<a class="p" style="background:${p[4]}" href="exemplos/${p[3]}" target="_blank" rel="noopener" aria-label="Abrir exemplo: ${p[0]}"><div class="peca">${p[5]}</div></a><div class="lin"><span>${p[0]}</span><span>${real(p[1])}</span></div><p>${p[2]}</p><div class="lk"><button>Pedir</button><a href="exemplos/${p[3]}" target="_blank" rel="noopener">Ver exemplo</a></div>`;
+ k.querySelector("button").onclick=()=>pede(i);$("g").append(k)});
+let at=0;
+function mostra(i){at=i;const p=P[i],l=$("palco");[...$("op").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i));l.style.backgroundColor=p[4];l.innerHTML=`<div class="peca">${p[5]}</div>`;l.classList.remove("entra");void l.offsetWidth;l.classList.add("entra");$("tv").href="exemplos/"+p[3]}
+T.forEach((t,i)=>$("s").add(new Option(t[0]+", "+real(t[1]),i)));
+function escreve(){const t=T[$("s").value];$("m").value=`Oi, Poi! Quero encomendar: ${t[0]}${t[1]?" (R$ "+t[1]+")":""}.\n${t[2]}`;$("ok").textContent="";mail()}
+function mail(){$("em").href="mailto:potatouwu234@gmail.com?subject="+encodeURIComponent("Encomenda: "+T[$("s").value][0])+"&body="+encodeURIComponent($("m").value)}
+function pede(i){$("s").value=i;escreve();$("pedir").scrollIntoView();$("m").focus({preventScroll:true})}
+$("s").onchange=escreve;$("m").oninput=mail;$("tp").onclick=()=>pede(at);
+$("ig").onclick=async()=>{let c=false;try{await navigator.clipboard.writeText($("m").value);c=true}catch(e){$("m").select();try{c=document.execCommand("copy")}catch(e){}}$("ok").textContent=c?"Mensagem copiada. Cole no direct.":"Não consegui copiar. Selecione o texto, copie e cole no direct.";window.open("https://www.instagram.com/poicreativestudio/","_blank","noopener")};
+mostra(0);escreve();
+</script></body></html>
